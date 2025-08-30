@@ -1,0 +1,104 @@
+*{
+    font-family: sans-serif;
+    padding: 0;
+    margin: 0;
+    color: white;
+}
+body{
+    background-image: linear-gradient(#111 ,#222);
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+body::after{
+    content: "";
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    background-color: red;
+    z-index: -1;
+    clip-path: circle(40% at right 70%);
+}
+.container{
+    width: 80%;
+    height: 80%;
+    background-color: rgba(225, 225, 225, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+}
+nav{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 80%;
+    margin: auto;
+    padding: 20px 0;
+}
+nav ul li{
+    display: inline-block;
+    list-style: none;
+    margin: 0 6px;
+    font-weight: 500;
+    font-size: 18px;
+}
+.logo{
+    font-size: 32px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+nav ul li a:hover{
+    color: red;
+}
+.content{
+    width: 80%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: auto;
+    height: 100%;
+
+}
+.content .text{
+    width: 40%;
+}
+.content .text h2{
+    font-size: 40px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.content .text p{
+    line-height: 25px;
+    font-size: 18px;
+    margin: 0 10px;
+}
+.content .image{
+    width: 40%;
+}
+.content .image img{
+    width: 400px;
+}
+@media (min-width:950px) and (max-width:1150px){
+    .content .image img{
+    width: 300px;
+    }
+}
+@media (max-width:950px){
+    .content,nav{
+        flex-direction: column;
+        justify-content: center;
+    }
+    .content .image img{
+        width: 300px;
+    }
+    .content .image,.content .text {
+        width: 70%;
+    }
+    body::after{
+        clip-path: circle(50% at bottom);
+    }
+}
